@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64">
+  <path d="M12 32h96M36 58V32h48v26" fill="none" stroke="#003762" stroke-width="2"/>
+  <path d="M12 7h15v25m66 0V7h15" fill="none" stroke="#003762" stroke-width="1"/>
+  <g fill="#003762" font-family="sans-serif" font-size="8" text-anchor="middle">
+    <text x="17" y="17">25</text><text x="17" y="26">mm</text>
+    <text x="103" y="17">25</text><text x="103" y="26">mm</text>
+  </g>
+</svg>
