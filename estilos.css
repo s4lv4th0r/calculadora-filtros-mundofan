@@ -74,6 +74,9 @@ dl > div { display: flex; justify-content: space-between; gap: 8px; }
 dt { color: var(--muted); }
 dd { margin: 0; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
 .price { display: grid; padding: 12px 14px; border-radius: 8px; background: var(--light); }
+.result-description { margin-top: 12px; font-size: .92rem; font-weight: 650; color: var(--deep); }
+.copy-description { margin-top: 8px; }
+#efficiency { display: block; max-width: 100%; margin-top: 4px; padding: 8px; font: inherit; color: var(--ink); }
 .price strong { color: var(--deep); font-size: clamp(1.7rem, 4vw, 2.15rem); }
 .warning, .status { margin-top: 10px; font-size: .88rem; }
 .warning { padding: 8px 10px; background: #fff5db; color: #663b00; border-radius: 6px; }

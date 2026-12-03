@@ -76,6 +76,11 @@ const modelGrid = document.getElementById("modelGrid");
 const thicknessGroup = document.getElementById("thicknessGroup");
 const frameField = document.getElementById("frameField");
 const frameOptions = document.getElementById("frameOptions");
+const efficiencyField = document.getElementById("efficiencyField");
+const efficiency = document.getElementById("efficiency");
+const resDescription = document.getElementById("resDescription");
+const copyDescription = document.getElementById("copyDescription");
+const copyStatus = document.getElementById("copyStatus");
 const thicknessHint = document.getElementById("thicknessHint");
 const thicknessLegend = document.getElementById("thicknessLegend");
 const drawingHorizontal = document.getElementById("drawingHorizontal");
@@ -206,6 +211,24 @@ function updateSelectedPill() {
 function renderThicknessOptions() {
   thicknessGroup.replaceChildren();
   const model = PRICE_TABLES[selectedModelKey];
+  const choices = model?.efficiencies ?? [];
+  efficiencyField.hidden = choices.length < 2;
+  efficiency.disabled = efficiencyField.hidden;
+  efficiency.required = !efficiency.disabled;
+  efficiency.replaceChildren();
+  if (!efficiency.disabled) {
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Selecciona la eficacia";
+    efficiency.append(placeholder);
+    for (const [iso, en] of choices) {
+      const option = document.createElement("option");
+      option.value = en;
+      option.textContent = `${iso} / ${en}`;
+      efficiency.append(option);
+    }
+  }
+  efficiency.value = "";
   const isHolder = selectedModelKey === "portafiltros";
   thicknessLegend.textContent = `${model?.thicknessLabel ?? "Espesor"} (C)`;
   labelA.textContent = model?.labelA ?? DEFAULT_LABEL_A;
@@ -258,6 +281,10 @@ function invalidateResult() {
 }
 
 function clearResult() {
+  resDescription.hidden = true;
+  resDescription.textContent = "";
+  copyDescription.hidden = true;
+  copyStatus.textContent = "";
   resModel.textContent = "—";
   resThickness.textContent = "—";
   resInput.textContent = "—";
@@ -273,7 +300,7 @@ function clearResult() {
 function updateCalcButtonState() {
   const a = alturaEl.valueAsNumber;
   const b = baseEl.valueAsNumber;
-  calcBtn.disabled = !(selectedModelKey && selectedThickness && Number.isSafeInteger(a) && a > 0 && Number.isSafeInteger(b) && b > 0);
+  calcBtn.disabled = !(selectedModelKey && selectedThickness && (efficiency.disabled || efficiency.value) && Number.isSafeInteger(a) && a > 0 && Number.isSafeInteger(b) && b > 0);
 }
 
 function calculate() {
@@ -302,8 +329,21 @@ function calculate() {
     resThickness.textContent = `${selectedThickness} mm`;
     resInput.textContent = `${a} × ${b} mm`;
     resRounded.textContent = result.price === null ? "—" : `${result.roundedA} × ${result.roundedB} mm`;
-    resFrameRow.hidden = !frame;
-    resFrame.textContent = frame ? `Tipo ${frame.type}${frame.supplement ? ` (+${frame.supplement} %)` : " (estándar)"}` : "—";
+    resFrameRow.hidden = !frame?.supplement;
+    resFrame.textContent = frame?.supplement ? `Tipo ${frame.type} (+${frame.supplement} %)` : "—";
+    const selectedEfficiency = model.efficiencies?.find(([, en]) => efficiency.disabled || en === efficiency.value);
+    const dimensions = `${a}x${b}x${selectedThickness} MM`;
+    const classification = selectedEfficiency
+      ? ` ISO ${selectedEfficiency[0]} (${selectedEfficiency[1]})`
+      : "";
+    const filterName = ["plegafil", "plegafilM5"].includes(selectedModelKey) ? "PLEGAFIL" : model.name;
+    const product = isHolder
+      ? `PORTAFILTROS A MEDIDA${frame.supplement ? ` TIPO ${frame.type}` : ""}`
+      : `FILTRO MUNDOFAN A MEDIDA ${filterName}${classification}`;
+    resDescription.textContent = `ME87500 ${product.toLocaleUpperCase("es-ES")} ${dimensions}`;
+    resDescription.hidden = false;
+    copyDescription.hidden = false;
+    copyStatus.textContent = "";
     resPrice.textContent = formatEUR(price);
     resPriceNote.textContent = frame?.supplement && price !== null
       ? `${result.note} Incluye el suplemento del ${frame.supplement} %.`
@@ -320,6 +360,24 @@ function calculate() {
     setStatus(e?.message || "Error al calcular.", "error");
   }
 }
+
+copyDescription.addEventListener("click", async () => {
+  const description = resDescription.textContent;
+  try {
+    await navigator.clipboard.writeText(description);
+    if (resDescription.textContent === description) copyStatus.textContent = "Descripción copiada.";
+  } catch {
+    if (resDescription.textContent !== description) return;
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(resDescription);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = document.execCommand("copy")
+      ? "Descripción copiada."
+      : "Descripción seleccionada. Pulsa Ctrl+C para copiarla.";
+  }
+});
 
 function resetAll() {
   selectedModelKey = null;
@@ -343,6 +401,7 @@ document.getElementById("calculator").addEventListener("submit", (event) => {
 resetBtn.addEventListener("click", resetAll);
 alturaEl.addEventListener("input", invalidateResult);
 baseEl.addEventListener("input", invalidateResult);
+efficiency.addEventListener("change", invalidateResult);
 
 // Init
 renderModels();

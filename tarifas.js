@@ -5,6 +5,7 @@ const PRICE_TABLES = {
   alumifil: {
     name: "Alumifil",
     description: "Coarse 50% (G3)",
+    efficiencies: [["Coarse 50%", "G3"]],
     image: "assets/alumifil.jpg",
     tableByThickness: { 10: 10, 20: 10, 25: 10 },
     tablesByThickness: {
@@ -26,6 +27,7 @@ const PRICE_TABLES = {
   plegafil: {
     name: "Plegafil G4",
     description: "Marco metálico",
+    efficiencies: [["Coarse 60%", "G4"]],
     image: "assets/plegafil.jpg",
     tableByThickness: { 47: 47, 97: 97 },
     tablesByThickness: {
@@ -60,6 +62,7 @@ const PRICE_TABLES = {
   plegafilM5: {
     name: "Plegafil M5",
     description: "Marco metálico",
+    efficiencies: [["Coarse 85%", "M5"]],
     image: "assets/plegafil.jpg",
     tableByThickness: { 47: 47, 97: 97 },
     tablesByThickness: {
@@ -94,8 +97,9 @@ const PRICE_TABLES = {
   plegacard: {
     name: "Plegacard",
     description: "Coarse 60% (G4) · Marco de cartón",
+    efficiencies: [["Coarse 60%", "G4"]],
     image: "assets/plegacard.jpg",
-    tableByThickness: { 48: 48, 98: 98 },
+    tableByThickness: { 47: 48, 97: 98 },
     tablesByThickness: {
       48: {
         rows: [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000],
@@ -132,10 +136,11 @@ const PRICE_TABLES = {
     }
   },
   minifil: {
-    name: "Minifil-e",
+    name: "Minifil-E",
     description: "M6 · F7 · F8 · F9",
+    efficiencies: [["ePM10 70%", "M6"], ["ePM1 55%", "F7"], ["ePM1 70%", "F8"], ["ePM1 80%", "F9"]],
     image: "assets/minifil.jpg",
-    tableByThickness: { 25: 25, 48: 48, 98: 98 },
+    tableByThickness: { 25: 25, 47: 48, 97: 98 },
     tablesByThickness: {
       25: {
         rows: [100, 200, 300, 400, 500, 600, 700, 800],

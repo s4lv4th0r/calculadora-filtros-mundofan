@@ -36,6 +36,10 @@
           <div class="options" id="thicknessGroup" aria-describedby="thicknessHint"></div>
           <p class="hint" id="thicknessHint" aria-live="polite"></p>
         </fieldset>
+        <fieldset id="efficiencyField" hidden>
+          <label for="efficiency">Eficacia del filtro</label>
+          <select id="efficiency" disabled></select>
+        </fieldset>
         <fieldset id="frameField" hidden>
           <legend>Tipo de marco</legend>
           <div class="frame-options" id="frameOptions"></div>
@@ -84,6 +88,9 @@
 
       <section class="panel result" aria-labelledby="result-title">
         <h2 id="result-title">Resultado</h2>
+        <p id="resDescription" class="result-description" hidden></p>
+        <button type="button" class="secondary copy-description" id="copyDescription" hidden>Copiar descripción</button>
+        <p class="hint" id="copyStatus" role="status"></p>
         <dl>
           <div><dt>Modelo</dt><dd id="resModel">—</dd></div>
           <div><dt>Espesor</dt><dd id="resThickness">—</dd></div>
